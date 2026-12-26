@@ -48,6 +48,7 @@ export default function MorsecodeTranslator() {
   const [fullVisual, setFullVisual] = useState(false);
   const [copied, setCopied] = useState(false);
   const tapeRef = useRef<HTMLDivElement>(null);
+  const playButtonRef = useRef<HTMLButtonElement>(null);
 
   const { message, setText, morse } = useMorse("NOTHING LIKE POTATOES.", { abbreviate });
   const { play, pause, resume, stop, isPlaying, isPaused, signalOn, progress, supportsAudio } =
@@ -89,11 +90,16 @@ export default function MorsecodeTranslator() {
 
   useEffect(() => {
     if (!flashing) return;
+    const playButton = playButtonRef.current;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setFullVisual(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      // Closing the full-screen panel removes its buttons, so rescue focus if it was on one.
+      if (document.activeElement === document.body) playButton?.focus();
+    };
   }, [flashing]);
 
   async function copyMorse() {
@@ -148,25 +154,19 @@ export default function MorsecodeTranslator() {
       </section>
 
       <section className="transport">
+        {/* One button for all three actions, so it keeps focus as playback changes. */}
         <button
+          ref={playButtonRef}
           type="button"
           className="key primary"
-          onClick={play}
-          disabled={!morse || isActive}
-          aria-label="Play"
+          onClick={isPlaying ? pause : isPaused ? resume : play}
+          disabled={!morse && !isActive}
+          aria-label={isPlaying ? "Pause" : isPaused ? "Resume" : "Play"}
         >
-          <PlayIcon />
+          {isPlaying ? <PauseIcon /> : <PlayIcon />}
         </button>
-        <button
-          type="button"
-          className="key"
-          onClick={isPaused ? resume : pause}
-          disabled={!isActive}
-          aria-label={isPaused ? "Resume" : "Pause"}
-        >
-          {isPaused ? <PlayIcon /> : <PauseIcon />}
-        </button>
-        <button type="button" className="key" onClick={stop} disabled={!isActive} aria-label="Stop">
+        {/* aria-disabled, not disabled: a disabled button would drop focus when playback stops. */}
+        <button type="button" className="key" onClick={stop} aria-disabled={!isActive} aria-label="Stop">
           <StopIcon />
         </button>
 
