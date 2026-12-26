@@ -5,10 +5,12 @@
   --strip: light-dark(#e9dfc4, #2e2820);
   --ink: light-dark(#2a2119, #ede4d0);
   --ink-soft: light-dark(#6f5d40, #b3a284);
-  --ink-faint: light-dark(#a8977a, #6f6350);
+  --ink-faint: light-dark(#7a6845, #9a8b70);
   --line: light-dark(#d8c9a4, #3d362a);
   --line-soft: light-dark(#c9b98f, #4a4232);
   --brass: light-dark(#b08d3e, #c9a24a);
+  /* Brass for text and focus rings: --brass is under 3:1 on the light paper. */
+  --brass-ink: light-dark(#745a20, #c9a24a);
   --brass-deep: #8a6d2c;
   --on-brass: #241a05;
   --lamp: #ffb84d;
@@ -39,7 +41,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--brass);
+  outline: 2px solid var(--brass-ink);
   outline-offset: 2px;
 }
 
@@ -108,7 +110,7 @@ body {
 }
 
 .telegram:focus-within {
-  border-color: var(--brass);
+  border-color: var(--brass-ink);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--brass) 30%, transparent);
 }
 
@@ -257,7 +259,7 @@ body {
 }
 
 .lamp-caption strong {
-  color: var(--brass);
+  color: var(--brass-ink);
   font-weight: 500;
 }
 
@@ -292,7 +294,7 @@ body {
 }
 
 .tape-copy:hover:not(:disabled) {
-  color: var(--brass);
+  color: var(--brass-ink);
 }
 
 .tape-copy:disabled {
@@ -389,12 +391,17 @@ body {
   color: var(--lamp);
 }
 
+/* This panel is dark in both themes. */
+.flash-hud button:focus-visible {
+  outline-color: var(--lamp);
+}
+
 .flash-clock {
   font-variant-numeric: tabular-nums;
 }
 
 .flash-hint {
-  color: rgba(237, 228, 208, 0.55);
+  color: rgba(237, 228, 208, 0.65);
 }
 
 .operator-card {
@@ -439,6 +446,6 @@ body {
 }
 
 .operator-card td:first-child {
-  color: var(--brass);
+  color: var(--brass-ink);
   font-weight: 500;
 }
