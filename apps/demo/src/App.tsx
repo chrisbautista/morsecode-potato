@@ -49,7 +49,9 @@ export default function App() {
           </a>
         </div>
       </header>
-      <MorsecodeTranslator />
+      <main>
+        <MorsecodeTranslator />
+      </main>
     </div>
   );
 }

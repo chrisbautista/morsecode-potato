@@ -222,7 +222,7 @@ export default function MorsecodeTranslator() {
           </button>
         </div>
         <div className="tape-holes" aria-hidden="true" />
-        <div className="tape-scroll" ref={tapeRef} tabIndex={0} aria-label="Morse code">
+        <div className="tape-scroll" ref={tapeRef} tabIndex={0} role="group" aria-label="Morse code">
           {morse ? (
             tapeChars.map(({ char, symbolIndex, key }) => {
               const isSymbol = char === "." || char === "-";
