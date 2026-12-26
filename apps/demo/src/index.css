@@ -202,15 +202,21 @@ body {
   box-shadow: 0 3px 0 var(--brass-deep);
 }
 
-.key:not(:disabled):active {
+.key:not(:disabled, [aria-disabled="true"]):active {
   transform: translateY(2px);
   box-shadow: 0 1px 0 var(--line-soft);
 }
 
-.key:disabled {
-  opacity: 0.45;
+.key:disabled,
+.key[aria-disabled="true"] {
   cursor: default;
   box-shadow: none;
+}
+
+/* Stop can be focused while unavailable, so dim its icon, not its focus ring. */
+.key:disabled,
+.key[aria-disabled="true"] svg {
+  opacity: 0.45;
 }
 
 .lamp {
